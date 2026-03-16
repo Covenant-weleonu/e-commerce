@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChiziCart · premium essentials</title>
+  <!-- SEO & performance -->
+  <meta name="description" content="ChiziCart – modern essentials for the discerning. Shop premium curated goods with seamless experience.">
+  <meta name="author" content="ChiziCart">
+  <!-- Fonts + Icons (clean, premium) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px; /* sticky header offset */
+    }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: #fafbfc;
+      color: #1a2b3c;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* premium palette: deep navy, warm sand, gold accent */
+    :root {
+      --primary: #1e3a5f;       /* deep navy */
+      --primary-light: #eef3f9;
+      --accent: #c9a77d;         /* warm gold */
+      --accent-soft: #f9efe5;
+      --bg-light: #f8fafd;
+      --bg-white: #ffffff;
+      --text-dark: #1a2b3c;
+      --text-soft: #4a5e71;
+      --text-muted: #7d8f9f;
+      --border-soft: #e2e9f2;
+      --shadow-sm: 0 15px 35px -12px rgba(20, 40, 70, 0.12);
+      --shadow-hover: 0 25px 40px -12px rgba(0, 35, 70, 0.25);
+      --card-bg: #ffffff;
+      --footer-bg: #0f2639;
+      --footer-text: #e5edf5;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(3rem, 9vw, 5.2rem);
+      color: var(--text-dark);
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .section-subhead {
+      font-size: 1.2rem;
+      color: var(--text-soft);
+      margin-bottom: 3rem;
+    }
+
+    /* premium buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      padding: 1rem 2.6rem;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #143249;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* sticky nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-soft);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .cart-icon {
+      position: relative;
+    }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--accent);
+      color: white;
+      border-radius: 30px;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .hamburger {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      margin-top: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* hero */
+    .hero {
+      background: linear-gradient(150deg, #ffffff 0%, #f2f7ff 100%);
+      padding: 60px 0 90px;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .hero-content {
+      flex: 1 1 500px;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      color: var(--text-soft);
+      margin: 2rem 0 2.5rem;
+    }
+    .hero-image {
+      flex: 1 1 400px;
+      background: #dde5ed;
+      height: 380px;
+      border-radius: 180px 180px 80px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* categories */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+    }
+    .category-card {
+      background: var(--bg-white);
+      border-radius: 32px;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      border: 1px solid var(--border-soft);
+    }
+    .category-card:hover {
+      transform: scale(1.02) translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .category-icon {
+      font-size: 3rem;
+      color: var(--accent);
+    }
+
+    /* product cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2.2rem;
+      margin: 2rem 0;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-soft);
+      transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.4s;
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-hover);
+    }
+    .product-image {
+      background: #e8f0f8;
+      height: 220px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      margin-bottom: 1.2rem;
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+    .product-card:hover .product-image {
+      transform: scale(1.03);
+    }
+    .product-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin: 0.8rem 0;
+    }
+    .add-to-cart {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-to-cart:hover {
+      background: var(--accent);
+    }
+
+    /* filter sidebar (product listing page) */
+    .listing-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 2.5rem;
+    }
+    .filter-panel {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-sm);
+      align-self: start;
+    }
+    .filter-group {
+      margin-bottom: 1.8rem;
+    }
+
+    /* product detail (gallery, zoom simulation) */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .gallery-main {
+      background: #e6eef7;
+      height: 420px;
+      border-radius: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      transition: transform 0.2s;
+      cursor: zoom-in;
+    }
+    .gallery-main:active {
+      transform: scale(1.02);
+    }
+    .thumbnails {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .thumb {
+      width: 80px;
+      height: 80px;
+      background: #dae3ed;
+      border-radius: 20px;
+    }
+    .rating i {
+      color: var(--accent);
+    }
+
+    /* cart */
+    .cart-sidebar {
+      background: white;
+      border-radius: 40px;
+      padding: 2rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .qty-btn {
+      background: var(--primary-light);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* checkout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .paystack-badge {
+      background: #eef3f9;
+      padding: 1rem;
+      border-radius: 60px;
+      text-align: center;
+    }
+
+    /* auth */
+    .auth-form {
+      background: white;
+      border-radius: 48px;
+      padding: 2.5rem;
+      max-width: 420px;
+      margin: 2rem auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: #f5f9ff;
+      border: 1px solid var(--border-soft);
+      border-radius: 60px;
+      font-family: inherit;
+    }
+
+    /* about page */
+    .about-story {
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* footer with newsletter */
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+    }
+    .newsletter input {
+      background: #1f405b;
+      border: 1px solid #315e7c;
+      color: white;
+    }
+    .newsletter input::placeholder {
+      color: #a1c0d6;
+    }
+    .social-links a {
+      color: white;
+      font-size: 1.8rem;
+      margin-right: 1.2rem;
+    }
+
+    /* animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.appeared {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* responsive */
+    @media (max-width: 1000px) {
+      .listing-layout, .detail-grid, .checkout-grid, .about-story, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-panel { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .mobile-nav.open { display: flex; }
+      .category-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">Chizi<span>Cart</span></a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#listing">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#account"><i class="fas fa-user"></i></a>
+        <a href="#cart" class="cart-icon" id="cartLink">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+    <div class="container mobile-nav" id="mobileNav">
+      <a href="#home">Home</a>
+      <a href="#listing">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#account">Login</a>
+      <a href="#cart">Cart (<span id="mobileCartCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO with large banner -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content fade-up">
+          <h1>Essentials,<br>elevated.</h1>
+          <p>ChiziCart curates modern objects with lasting quality. Free shipping on orders over $100.</p>
+          <a href="#listing" class="btn">Shop collection <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-image fade-up">
+          <i class="fas fa-crown"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <div style="background: var(--accent-soft); padding: 1.5rem 0; text-align: center; font-weight: 600;">✨ Summer sale: 20% off sitewide + complimentary gift wrap ✨</div>
+
+    <!-- FEATURED CATEGORIES -->
+    <section>
+      <div class="container">
+        <h2 class="fade-up">Shop by category</h2>
+        <div class="category-grid">
+          <div class="category-card fade-up"><div class="category-icon"><i class="fas fa-tshirt"></i></div><h3>Apparel</h3></div>
+          <div class="category-card fade-up"><div class="category-icon"><i class="fas fa-watch"></i></div><h3>Accessories</h3></div>
+          <div class="category-card fade-up"><div class="category-icon"><i class="fas fa-couch"></i></div><h3>Home</h3></div>
+          <div class="category-card fade-up"><div class="category-icon"><i class="fas fa-gem"></i></div><h3>Jewelry</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS (listing) -->
+    <section id="listing" style="background: var(--bg-light);">
+      <div class="container">
+        <h2 class="fade-up">New arrivals</h2>
+        <div class="listing-layout">
+          <div class="filter-panel fade-up">
+            <div class="filter-group"><h4>Price</h4><input type="range" min="0" max="500"></div>
+            <div class="filter-group"><h4>Category</h4><p>Apparel (8) <br> Accessories (5)</p></div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL page simulation -->
+    <section id="product-detail" style="background: white;">
+      <div class="container detail-grid">
+        <div class="fade-up">
+          <div class="gallery-main" id="zoomImg"><i class="fas fa-tshirt"></i></div>
+          <div class="thumbnails"><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div></div>
+        </div>
+        <div class="fade-up">
+          <h2>Linen oversized shirt</h2>
+          <div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (42 reviews)</div>
+          <div class="product-price">$129.99</div>
+          <p>Premium European flax, garment-dyed for a soft, lived-in feel. Breathable and crisp – a wardrobe essential.</p>
+          <button class="btn" style="margin:2rem 0;">Add to cart <i class="fas fa-shopping-bag"></i></button>
+          <h4>Related products</h4>
+          <div style="display: flex; gap:1rem;">... (related items)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOPPING CART -->
+    <section id="cart">
+      <div class="container">
+        <h2 class="fade-up">Your cart</h2>
+        <div class="cart-sidebar fade-up" id="cartContainer">
+          <div id="cartItemsList"></div>
+          <div class="cart-total" id="cartTotal">Subtotal: $0.00</div>
+          <button class="btn" id="checkoutBtn">Proceed to checkout</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT page (prepared for Paystack) -->
+    <section id="checkout" style="background: #f2f7fd;">
+      <div class="container">
+        <h2>Checkout</h2>
+        <div class="checkout-grid">
+          <div><input placeholder="Full name"><input placeholder="Address"></div>
+          <div class="paystack-badge"><i class="fas fa-lock"></i> Paystack integration ready – demo redirect</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT / LOGIN -->
+    <section id="account">
+      <div class="auth-form fade-up">
+        <h3>Sign in to ChiziCart</h3>
+        <div class="form-group"><input type="email" placeholder="Email"></div>
+        <div class="form-group"><input type="password" placeholder="Password"></div>
+        <button class="btn" style="width:100%;">Login</button>
+        <p style="margin-top:1rem;">New customer? <a href="#">Register</a></p>
+      </div>
+    </section>
+
+    <!-- ABOUT THE BRAND -->
+    <section id="about">
+      <div class="container about-story">
+        <div class="fade-up"><h2>About ChiziCart</h2><p style="font-size:1.2rem;">Founded in 2020, ChiziCart partners with independent makers to bring you timeless designs. Every piece tells a story of craftsmanship.</p></div>
+        <div class="fade-up"><img src="#" style="background:#d1deed; width:100%; height:300px; border-radius:80px;" alt="studio"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background: #f4f9ff;">
+      <div class="container contact-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+        <div><h2>Contact</h2><div class="form-group"><input placeholder="Name"></div><div class="form-group"><input placeholder="Email"></div><button class="btn">Send</button></div>
+        <div><div style="background:#ceddec; height:200px; border-radius:60px;"></div><p> <i class="fas fa-map-pin"></i> 123 Madison Ave, NY</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER with newsletter -->
+  <footer>
+    <div class="container footer-grid">
+      <div><h3>ChiziCart</h3><p>Modern essentials for a considered life.</p></div>
+      <div><h4>Shop</h4><p>New arrivals</p><p>Categories</p></div>
+      <div><h4>Info</h4><p>Shipping</p><p>Returns</p></div>
+      <div class="newsletter"><h4>Newsletter</h4><div class="form-group"><input type="email" placeholder="your@email.com"></div><button class="btn-outline">Subscribe</button></div>
+    </div>
+    <div class="container social-links" style="margin-top:2rem;">
+      <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-x-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // mobile menu
+      const hamburger = document.getElementById('hamburger');
+      const mobileNav = document.getElementById('mobileNav');
+      hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+
+      // products data
+      const products = [
+        { id:1, name:'Merino sweater', price:189.99, img:'🧥' },
+        { id:2, name:'Leather tote', price:249.99, img:'👜' },
+        { id:3, name:'Ceramic vase', price:89.99, img:'🏺' },
+        { id:4, name:'Silk scarf', price:69.99, img:'🧣' },
+      ];
+      let cart = [];
+
+      // render product grid
+      const grid = document.getElementById('productGrid');
+      function renderProducts() {
+        grid.innerHTML = '';
+        products.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'product-card fade-up';
+          card.innerHTML = `
+            <div class="product-image">${p.img}</div>
+            <h3>${p.name}</h3>
+            <div class="product-price">$${p.price.toFixed(2)}</div>
+            <button class="add-to-cart" data-id="${p.id}">Add to cart</button>
+          `;
+          grid.appendChild(card);
+        });
+      }
+      renderProducts();
+
+      // update cart UI
+      function updateCart() {
+        const container = document.getElementById('cartItemsList');
+        const totalSpan = document.getElementById('cartTotal');
+        const cartCount = document.getElementById('cartCount');
+        const mobileCount = document.getElementById('mobileCartCount');
+        if (cart.length === 0) {
+          container.innerHTML = '<p>Your cart is empty.</p>';
+          totalSpan.innerText = 'Subtotal: $0.00';
+          cartCount.innerText = '0';
+          if(mobileCount) mobileCount.innerText = '0';
+          return;
+        }
+        let html = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+          total += item.price * item.qty;
+          html += `<div class="cart-item">
+            <span>${item.name} x${item.qty}</span>
+            <span>$${(item.price * item.qty).toFixed(2)} 
+              <button class="qty-btn" data-action="inc" data-index="${idx}">+</button>
+              <button class="qty-btn" data-action="dec" data-index="${idx}">-</button>
+              <button style="background:none; border:none; color:red;" data-action="remove" data-index="${idx}"><i class="fas fa-times"></i></button>
+            </span>
+          </div>`;
+        });
+        container.innerHTML = html;
+        totalSpan.innerText = `Subtotal: $${total.toFixed(2)}`;
+        cartCount.innerText = cart.reduce((a,i)=>a+i.qty,0);
+        if(mobileCount) mobileCount.innerText = cart.reduce((a,i)=>a+i.qty,0);
+      }
+
+      // event listeners
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('add-to-cart')) {
+          const id = parseInt(e.target.dataset.id);
+          const prod = products.find(p => p.id === id);
+          const existing = cart.find(i => i.id === id);
+          if (existing) existing.qty++;
+          else cart.push({ ...prod, qty:1 });
+          updateCart();
+        }
+        if (e.target.closest('[data-action]')) {
+          const btn = e.target.closest('[data-action]');
+          const index = btn.dataset.index;
+          if (btn.dataset.action === 'inc') cart[index].qty++;
+          else if (btn.dataset.action === 'dec') {
+            if (cart[index].qty > 1) cart[index].qty--;
+            else cart.splice(index,1);
+          } else if (btn.dataset.action === 'remove') cart.splice(index,1);
+          updateCart();
+        }
+      });
+
+      // checkout demo (paystack)
+      document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+        if (cart.length === 0) return alert('Cart empty');
+        alert('✨ Paystack integration: redirect to secure payment page (demo)');
+      });
+
+      // smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const id = this.getAttribute('href');
+          if (id === '#') return;
+          const target = document.querySelector(id);
+          if (target) {
+            e.preventDefault();
+            window.scrollTo({ top: target.offsetTop - 90, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // fade-up observer
+      const faders = document.querySelectorAll('.fade-up');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => e.isIntersecting && e.target.classList.add('appeared'));
+      }, { threshold:0.1 });
+      faders.forEach(el => obs.observe(el));
+
+      // image zoom simulation
+      document.getElementById('zoomImg')?.addEventListener('mousemove', (e) => {
+        e.target.style.transform = 'scale(1.02)';
+      });
+      document.getElementById('zoomImg')?.addEventListener('mouseleave', (e) => {
+        e.target.style.transform = 'scale(1)';
+      });
+
+      updateCart();
+    })();
+  </script>
+</body>
+</html>
